@@ -8,7 +8,7 @@ This repository provides **Microchip PIC64GX SoC RUST support** for the Zephyr R
   * a Zephyr fork with PIC64GX support
   * the Zephyr Rust module (`zephyr-lang-rust`)
   * additional modules required by the PIC64GX platform
-* Sample Zephyr applications for Microchip’s PIC64GX SoC (currently: **Rust blinky**)
+* Sample Zephyr applications for Microchip’s PIC64GX SoC (currently: **AMP blinky**, **AMP hello world**, and **Rust blinky**)
 * Extended **west commands** to generate a payload compatible with the **HSS boot flow**
 * Optional blob fetching via `west blobs fetch` (e.g., payload generator binaries)
 
@@ -39,6 +39,9 @@ Zephyr version used in this setup:
 * **4.3.99** (as reported by Zephyr `VERSION`)
 
 ---
+
+Rust applications additionally require a host Rust toolchain with `cargo` and
+`rustc`, for example via `rustup`.
 
 ## Build Instructions
 
@@ -96,27 +99,29 @@ Where:
 * `pic64gx_curiosity_kit` is the supported board for the PIC64GX Curiosity Kit
 * `<application>` is the path to the application
 
-Example (Rust blinky):
+Examples:
 
 ```bash
+west build -p -b pic64gx_curiosity_kit pic64gx-soc/apps/blinky_amp
+west build -p -b pic64gx_curiosity_kit pic64gx-soc/apps/helloworld_amp
 west build -p -b pic64gx_curiosity_kit pic64gx-soc/apps/rust_blinky
 ```
 
 ### (Optional) Generate an Eclipse CDT-4 based project
 
 ```bash
-west build -p -b pic64gx_curiosity_kit pic64gx-soc/apps/rust_blinky -G "Eclipse CDT4 - Unix Makefiles"
+west build -p -b pic64gx_curiosity_kit pic64gx-soc/apps/blinky_amp -G "Eclipse CDT4 - Unix Makefiles"
 ```
-
----
 
 ## Applications
 
 The table below lists the applications available for PIC64GX Curiosity Kit:
 
-| application        | description                                |
-| ------------------ | ------------------------------------------ |
-| `apps/rust_blinky` | Rust LED blinky using Zephyr Rust bindings |
+| application            | description                                      |
+| ---------------------- | ------------------------------------------------ |
+| `apps/blinky_amp`      | C AMP LED blinky for the `u54_4` standalone hart |
+| `apps/helloworld_amp`  | C AMP hello-world for the `u54_4` standalone hart |
+| `apps/rust_blinky`     | Rust LED blinky using Zephyr Rust bindings       |
 
 ---
 
@@ -170,10 +175,10 @@ To generate a payload you typically need:
 Example:
 
 ```bash
-# Build the Rust blinky application
-west build -p -b pic64gx_curiosity_kit pic64gx-soc/apps/rust_blinky
+# build an AMP example
+west build -p -b pic64gx_curiosity_kit pic64gx-soc/apps/blinky_amp
 
-# Generate a payload (example config)
+# generate a payload for a single-hart DDR application
 west generate-payload pic64gx-soc/payload-configs/single_hart_ddr.yaml output.bin
 ```
 
@@ -233,6 +238,8 @@ target extended-remote localhost:3333
 ```
 
 ---
+
+Note: the AMP samples in this repository run on hart 5 (`u54_4`).
 
 ## UART / udev rules (Linux)
 
@@ -305,4 +312,3 @@ To update versions:
 * Microchip PIC64GX documentation / board resources
 
 ---
-
