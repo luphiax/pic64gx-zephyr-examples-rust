@@ -104,7 +104,7 @@ Examples:
 ```bash
 west build -p -b pic64gx_curiosity_kit pic64gx-soc/apps/blinky_amp
 west build -p -b pic64gx_curiosity_kit pic64gx-soc/apps/helloworld_amp
-west build -p -b pic64gx_curiosity_kit pic64gx-soc/apps/rust_blinky
+west build -p -b pic64gx_curiosity_kit pic64gx-soc/apps/rust_blinky_amp
 ```
 
 ### (Optional) Generate an Eclipse CDT-4 based project
@@ -121,7 +121,7 @@ The table below lists the applications available for PIC64GX Curiosity Kit:
 | ---------------------- | ------------------------------------------------ |
 | `apps/blinky_amp`      | C AMP LED blinky for the `u54_4` standalone hart |
 | `apps/helloworld_amp`  | C AMP hello-world for the `u54_4` standalone hart |
-| `apps/rust_blinky`     | Rust LED blinky using Zephyr Rust bindings       |
+| `apps/rust_blinky_amp` | Rust LED blinky for the `u54_4` standalone hart  |
 
 ---
 

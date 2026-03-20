@@ -1,13 +1,13 @@
-.. zephyr:code-sample:: blinky
-   :name: Blinky
+.. zephyr:code-sample:: rust_blinky_amp
+   :name: Rust Blinky AMP
    :relevant-api: gpio_interface
 
-   Blink an LED forever using the GPIO API.
+   Blink an LED forever using the GPIO API on the PIC64GX AMP carveout.
 
 Overview
 ********
 
-The Blinky sample blinks an LED forever using the :ref:`GPIO API <gpio_api>`.
+The Rust Blinky AMP sample blinks an LED forever using the :ref:`GPIO API <gpio_api>`.
 
 The source code shows how to:
 
@@ -32,11 +32,11 @@ Your board must:
 Building and Running
 ********************
 
-Build and flash Blinky as follows, changing ``reel_board`` for your board:
+Build and flash the sample as follows, changing the board if needed:
 
 .. zephyr-app-commands::
-   :zephyr-app: samples/basic/blinky
-   :board: reel_board
+   :zephyr-app: pic64gx-soc/apps/rust_blinky_amp
+   :board: pic64gx_curiosity_kit
    :goals: build flash
    :compact:
 
