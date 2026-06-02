@@ -8,7 +8,7 @@ This repository provides **Microchip PIC64GX SoC RUST support** for the Zephyr R
   * a Zephyr fork with PIC64GX support
   * the Zephyr Rust module (`zephyr-lang-rust`)
   * additional modules required by the PIC64GX platform
-* Sample Zephyr applications for Microchip’s PIC64GX SoC (currently: **AMP blinky**, **AMP hello world**, and **Rust blinky**)
+* Sample Zephyr applications for Microchip’s PIC64GX SoC, including AMP and SMP variants
 * Extended **west commands** to generate a payload compatible with the **HSS boot flow**
 * Optional blob fetching via `west blobs fetch` (e.g., payload generator binaries)
 
@@ -105,6 +105,9 @@ Examples:
 west build -p -b pic64gx_curiosity_kit pic64gx-soc/apps/blinky_amp
 west build -p -b pic64gx_curiosity_kit pic64gx-soc/apps/helloworld_amp
 west build -p -b pic64gx_curiosity_kit pic64gx-soc/apps/rust_blinky_amp
+west build -p always -b pic64gx_curiosity_kit pic64gx-soc/apps/blinky_smp
+west build -p always -b pic64gx_curiosity_kit pic64gx-soc/apps/helloworld_smp
+west build -p always -b pic64gx_curiosity_kit pic64gx-soc/apps/rust_blinky_smp
 ```
 
 ### (Optional) Generate an Eclipse CDT-4 based project
@@ -122,6 +125,9 @@ The table below lists the applications available for PIC64GX Curiosity Kit:
 | `apps/blinky_amp`      | C AMP LED blinky for the `u54_4` standalone hart |
 | `apps/helloworld_amp`  | C AMP hello-world for the `u54_4` standalone hart |
 | `apps/rust_blinky_amp` | Rust LED blinky for the `u54_4` standalone hart  |
+| `apps/blinky_smp`      | C SMP LED blinky for `u54_1` through `u54_4`     |
+| `apps/helloworld_smp`  | C SMP hello-world for `u54_1` through `u54_4`    |
+| `apps/rust_blinky_smp` | Rust SMP LED blinky validation target            |
 
 ---
 
@@ -182,6 +188,14 @@ west build -p -b pic64gx_curiosity_kit pic64gx-soc/apps/blinky_amp
 west generate-payload pic64gx-soc/payload-configs/single_hart_ddr.yaml output.bin
 ```
 
+For SMP examples, build one of the `*_smp` applications and use the SMP DDR
+payload configuration:
+
+```bash
+west build -p always -b pic64gx_curiosity_kit pic64gx-soc/apps/blinky_smp
+west generate-payload pic64gx-soc/payload-configs/smp_ddr.yaml output.bin
+```
+
 ---
 
 ## Flashing a payload to an SD card
@@ -239,7 +253,9 @@ target extended-remote localhost:3333
 
 ---
 
-Note: the AMP samples in this repository run on hart 5 (`u54_4`).
+Note: the AMP samples in this repository run on hart 5 (`u54_4`). The SMP
+samples are intended to start on `u54_1` and run across `u54_1` through
+`u54_4`.
 
 ## UART / udev rules (Linux)
 

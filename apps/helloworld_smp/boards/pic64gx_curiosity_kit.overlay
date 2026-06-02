@@ -1,0 +1,7 @@
+/ {
+	cpus {
+		cpu@0 {
+			status = "disabled";
+		};
+	};
+};

@@ -1,0 +1,10 @@
+sample:
+  name: Blinky SMP Sample
+tests:
+  sample.pic64gx.blinky_smp:
+    tags: LED gpio smp
+    filter: dt_enabled_alias_with_parent_compat("led0", "gpio-leds")
+    depends_on: gpio
+    harness: led
+    integration_platforms:
+      - pic64gx_curiosity_kit
